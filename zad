@@ -1,0 +1,185 @@
+using System;
+using System.Collections.Generic;
+
+namespace Lab8_WszystkieZadania
+{
+    class Program
+    {
+        static void Main()
+        {
+            bool dziala = true;
+
+            while (dziala)
+            {
+                Console.WriteLine("\n========================================");
+                Console.WriteLine("    PROGRAMOWANIE OBIEKTOWE - LAB 8     ");
+                Console.WriteLine("========================================");
+                Console.WriteLine("1. Obliczanie miejsca zerowego (Delegaty)");
+                Console.WriteLine("2. Filtrowanie liczb > 5 (Lambda)");
+                Console.WriteLine("3. Suma kwadratow liczb parzystych (Lambda)");
+                Console.WriteLine("4. Dzielenie liczb (Wyjatek DivideByZeroException)");
+                Console.WriteLine("5. Gra w zgadywanie liczby (Wyjatek FormatException)");
+                Console.WriteLine("0. Wyjscie z programu");
+                Console.WriteLine("----------------------------------------");
+                Console.Write("Wybierz numer zadania: ");
+
+                string wybor = Console.ReadLine();
+                Console.WriteLine();
+
+                switch (wybor)
+                {
+                    case "1":
+                        Zadanie1();
+                        break;
+                    case "2":
+                        Zadanie2();
+                        break;
+                    case "3":
+                        Zadanie3();
+                        break;
+                    case "4":
+                        Zadanie4();
+                        break;
+                    case "5":
+                        Zadanie5();
+                        break;
+                    case "0":
+                        dziala = false;
+                        Console.WriteLine("Koniec programu");
+                        break;
+                    default:
+                        Console.WriteLine("Nieprawidlowy wybor. Sprobuj ponownie.");
+                        break;
+                }
+            }
+        }
+
+        static void Zadanie1()
+        {
+            Console.WriteLine("--- ZADANIE 1 ---");
+            
+            Func<double, double, double> miejsceZerowe = (wspA, wspB) => -wspB / wspA;
+
+            Console.Write("Podaj wspolczynnik a: ");
+            double a = Convert.ToDouble(Console.ReadLine());
+
+            Console.Write("Podaj wspolczynnik b: ");
+            double b = Convert.ToDouble(Console.ReadLine());
+
+            if (a == 0)
+            {
+                Console.WriteLine("To nie jest funkcja liniowa wspolczynnik a nie moze byc zerem.");
+            }
+            else
+            {
+                Console.WriteLine($"Miejsce zerowe to: {miejsceZerowe(a, b)}");
+            }
+        }
+
+        static void Zadanie2()
+        {
+            Console.WriteLine("--- ZADANIE 2 ---");
+            List<int> liczby = new List<int>();
+            Console.WriteLine("Podaj 5 liczb calkowitych do przefiltrowania:");
+
+            for (int i = 0; i < 5; i++)
+            {
+                Console.Write($"Liczba {i + 1}: ");
+                liczby.Add(Convert.ToInt32(Console.ReadLine()));
+            }
+
+            List<int> przefiltrowane = liczby.FindAll(x => x > 5);
+
+            Console.WriteLine("Liczby wieksze od 5:");
+            foreach (int liczba in przefiltrowane)
+            {
+                Console.WriteLine(liczba);
+            }
+        }
+
+        static void Zadanie3()
+        {
+            Console.WriteLine("--- ZADANIE 3 ---");
+            List<int> liczby = new List<int>();
+            Console.WriteLine("Podaj 5 liczb calkowitych:");
+
+            for (int i = 0; i < 5; i++)
+            {
+                Console.Write($"Liczba {i + 1}: ");
+                liczby.Add(Convert.ToInt32(Console.ReadLine()));
+            }
+
+            int sumaKwadratow = 0;
+
+            liczby.FindAll(x => x % 2 == 0).ForEach(x => sumaKwadratow += (x * x));
+
+            Console.WriteLine($"Suma kwadratow liczb parzystych wynosi: {sumaKwadratow}");
+        }
+
+        static void Zadanie4()
+        {
+            Console.WriteLine("--- ZADANIE 4 ---");
+            try
+            {
+                Console.Write("Podaj pierwsza liczbe (dzielna): ");
+                int a = Convert.ToInt32(Console.ReadLine());
+
+                Console.Write("Podaj druga liczbe (dzielnik): ");
+                int b = Convert.ToInt32(Console.ReadLine());
+
+                int wynik = a / b;
+                Console.WriteLine($"Wynik dzielenia to: {wynik}");
+            }
+            catch (DivideByZeroException)
+            {
+                Console.WriteLine("Niedozwolone dzielenie przez 0");
+            }
+        }
+
+        static void Zadanie5()
+        {
+            Console.WriteLine("--- ZADANIE 5 ---");
+            Random rnd = new Random();
+            int szukanaLiczba = rnd.Next(1, 101);
+            int proby = 0;
+            bool zgadnieto = false;
+
+            Console.WriteLine("Sprobuj zgadnac liczbe od 1-100");
+            Console.WriteLine("Masz 10 prob.");
+
+            while (proby < 10 && !zgadnieto)
+            {
+                Console.Write($"Proba {proby + 1}: ");
+
+                try
+                {
+                    int odpowiedz = Convert.ToInt32(Console.ReadLine());
+                    proby++;
+
+                    if (odpowiedz == szukanaLiczba)
+                    {
+                        Console.WriteLine("Gratulacje! Odgadles liczbe!");
+                        zgadnieto = true;
+                    }
+                    else if (odpowiedz < szukanaLiczba)
+                    {
+                        Console.WriteLine("Podana liczba jest za mala.");
+                    }
+                    else
+                    {
+                        Console.WriteLine("Podana liczba jest za duza.");
+                    }
+                }
+                catch (FormatException)
+                {
+                    Console.WriteLine("Podaj liczbe calkowita.");
+                }
+            }
+
+            if (!zgadnieto)
+            {
+                Console.WriteLine($"Koniec gry! Nie udalo sie odgadnac. Szukana liczba to: {szukanaLiczba}");
+            }
+        }
+    }
+} 
